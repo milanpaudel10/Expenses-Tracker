@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Global Budget Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Financial Dashboard</h1>
+            <p>Set your budget and track expenses in any currency.</p>
+            <div class="budget-setup">
+                <input type="number" id="initial-budget" placeholder="Add to Budget (e.g. 5000)">
+                <select id="base-currency">
+                    <option value="NPR">NPR (रु)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="JPY">JPY (¥)</option>
+                    <option value="CNY">CNY (¥)</option>
+                </select>
+                <button onclick="setBudget()">Add Funds</button>
+            </div>
+        </header>
+
+        <div class="summary-cards">
+            <div class="card budget">
+                <h3>Total Budget Pool</h3>
+                <p id="disp-budget">0.00</p>
+            </div>
+            <div class="card expense">
+                <h3>Total Spent</h3>
+                <p id="disp-spent">0.00</p>
+            </div>
+            <div class="card remaining">
+                <h3>Balance Left</h3>
+                <p id="disp-remain">0.00</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <aside>
+                <form id="expense-form">
+                    <h3>Log New Expense</h3>
+                    <input type="text" id="reason" placeholder="Expense description" required>
+                    <div class="input-row">
+                        <input type="number" id="amount" placeholder="Amount" required>
+                        <select id="input-currency">
+                            <option value="NPR">NPR</option>
+                            <option value="USD">USD</option>
+                            <option value="GBP">GBP</option>
+                            <option value="EUR">EUR</option>
+                            <option value="JPY">JPY</option>
+                            <option value="CNY">CNY</option>
+                        </select>
+                    </div>
+                    <button type="submit">Add Expense</button>
+                </form>
+            </aside>
+
+            <section class="tracker-section">
+                <input type="text" id="search-input" class="search-bar" placeholder="🔍 Search descriptions to filter graph and list...">
+                
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+
+                <h3>Transaction History</h3>
+                <ul id="history"></ul>
+            </section>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
